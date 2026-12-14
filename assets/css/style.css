@@ -472,9 +472,19 @@ main { margin-left: var(--rail); }
 .stack-item p span { color: var(--rule); }
 
 /* ---------- Experience ---------- */
-.job { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: clamp(16px, 3vw, 36px); }
-.job-head { grid-column: 1 / -1; display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: clamp(16px, 3vw, 36px); }
-.job-list { grid-column: 2; }
+/* One grid per job: the date sits in column 1, the role and the bullets in
+   column 2. The header wrapper is display:contents so its children join this
+   grid directly, which keeps a single column definition instead of two that
+   have to be kept in step at every breakpoint. */
+.job {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  grid-auto-flow: row;
+  column-gap: clamp(16px, 3vw, 36px);
+}
+.job-head { display: contents; }
+.job-when { grid-column: 1; }
+.job-who, .job-list { grid-column: 2; min-width: 0; }
 .job + .job { margin-top: clamp(36px, 5vh, 60px); padding-top: clamp(28px, 4vh, 44px); border-top: 1px solid var(--rule-soft); }
 
 .job-when {
@@ -709,6 +719,9 @@ main { margin-left: var(--rail); }
   .stack-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stack-item:nth-child(2) { border-top: 1px solid var(--rule-soft); padding-top: 18px; }
   .job, .edu { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .job-when, .job-who, .job-list { grid-column: 1; }
+  .job-when { padding-top: 0; }
+  .job-list { margin-top: 4px; }
   .contact-meta { grid-template-columns: minmax(0, 1fr); }
   .contact-meta > div { padding-bottom: 14px; border-bottom: 1px solid var(--rule-soft); }
   .contact-meta > div:last-child { border-bottom: 0; padding-bottom: 0; }
