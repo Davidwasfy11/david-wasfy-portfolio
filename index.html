@@ -29,7 +29,10 @@
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<!-- Cache busting: GitHub Pages caches files for 10 minutes. Whenever you change
+     style.css or main.js, raise this number (v=2 to v=3) in BOTH links, here and at
+     the bottom of this file. That makes browsers fetch your edit straight away. -->
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -315,6 +318,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>

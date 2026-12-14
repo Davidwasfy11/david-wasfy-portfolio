@@ -21,6 +21,10 @@ robots.txt, sitemap.xml
   keeping both names. A 4:5 crop at 880 x 1100 is what the layout expects. To remove the
   photo entirely, delete the `<picture>` block in the hero.
 - **Social share card**: `assets/img/og.jpg`, 1200 x 630.
+- **After any edit to `style.css` or `main.js`**: raise the number after `?v=` in
+  `index.html`, in both links (`style.css?v=2` in the head, `main.js?v=2` at the bottom).
+  GitHub Pages tells browsers to keep files for 10 minutes, so without a new number you
+  may look at your own edit and see the old version. Any new number works.
 
 ## Publishing
 
