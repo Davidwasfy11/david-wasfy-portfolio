@@ -28,11 +28,12 @@
 <meta name="twitter:image" content="https://davidwasfy11.github.io/david-wasfy-portfolio/assets/img/og.jpg">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Cache busting: GitHub Pages caches files for 10 minutes. Whenever you change
-     style.css or main.js, raise this number (v=2 to v=3) in BOTH links, here and at
-     the bottom of this file. That makes browsers fetch your edit straight away. -->
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="preload" href="assets/fonts/instrument-sans-var.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<!-- Cache busting: one number, v=3. GitHub Pages lets browsers keep every file for
+     10 minutes, so after you change the stylesheet, the script, the photo or a font,
+     replace v=3 with v=4 everywhere it appears in this file and in assets/css/style.css.
+     Find and replace does the whole job. Nothing else needs to change. -->
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -118,8 +119,8 @@
       <figure class="portrait reveal" style="--d:1">
         <!-- Photo slot: replace both files in assets/img/ and keep the names. -->
         <picture>
-          <source srcset="assets/img/portrait-880.webp" type="image/webp">
-          <img src="assets/img/portrait-880.jpg" alt="David Wasfy, IT Specialist, smiling in a dark suit jacket" width="880" height="1100" fetchpriority="high" decoding="async">
+          <source srcset="assets/img/portrait-880.webp?v=3" type="image/webp">
+          <img src="assets/img/portrait-880.jpg?v=3" alt="David Wasfy, IT Specialist, smiling in a dark suit jacket" width="880" height="1100" fetchpriority="high" decoding="async">
         </picture>
         <figcaption>David Wasfy <span aria-hidden="true">·</span> Cairo</figcaption>
       </figure>
@@ -318,6 +319,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
