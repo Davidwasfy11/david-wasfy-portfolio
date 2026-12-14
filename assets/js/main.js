@@ -73,6 +73,92 @@
     });
   }
 
+  /* Contact form: hand the message to WhatsApp */
+  var form = document.getElementById('contactForm');
+
+  if (form) {
+    var waNumber = form.getAttribute('data-wa') || '201280033574';
+    var status = document.getElementById('cf-status');
+    var fields = {
+      name: { input: document.getElementById('cf-name'), error: document.getElementById('cf-name-error') },
+      email: { input: document.getElementById('cf-email'), error: document.getElementById('cf-email-error') },
+      message: { input: document.getElementById('cf-message'), error: document.getElementById('cf-message-error') }
+    };
+
+    var setFieldError = function (field, on) {
+      var wrap = field.input.closest('.field');
+      if (on) {
+        if (wrap) wrap.classList.add('has-error');
+        field.input.setAttribute('aria-invalid', 'true');
+        field.error.hidden = false;
+      } else {
+        if (wrap) wrap.classList.remove('has-error');
+        field.input.removeAttribute('aria-invalid');
+        field.error.hidden = true;
+      }
+    };
+
+    var looksLikeEmail = function (value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    };
+
+    /* Name, optional email, blank line, then the message. WhatsApp receives it
+       as plain text, newlines included. */
+    var composeText = function (name, email, message) {
+      var lines = ['Name: ' + name];
+      if (email) lines.push('Email: ' + email);
+      lines.push('', message);
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var name = fields.name.input.value.trim();
+      var email = fields.email.input.value.trim();
+      var message = fields.message.input.value.trim();
+      var firstInvalid = null;
+
+      setFieldError(fields.name, !name);
+      if (!name) firstInvalid = fields.name.input;
+
+      var emailInvalid = email !== '' && !looksLikeEmail(email);
+      setFieldError(fields.email, emailInvalid);
+      if (emailInvalid && !firstInvalid) firstInvalid = fields.email.input;
+
+      setFieldError(fields.message, !message);
+      if (!message && !firstInvalid) firstInvalid = fields.message.input;
+
+      if (status) {
+        status.classList.remove('is-ok', 'is-error');
+        status.textContent = '';
+      }
+
+      if (firstInvalid) {
+        if (status) {
+          status.textContent = 'Check the highlighted fields.';
+          status.classList.add('is-error');
+        }
+        firstInvalid.focus();
+        return;
+      }
+
+      var url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(composeText(name, email, message));
+      var opened = window.open(url, '_blank');
+
+      if (opened) {
+        opened.opener = null;
+      } else {
+        window.location.href = url;
+      }
+
+      if (status) {
+        status.textContent = 'WhatsApp opened with your message ready to send.';
+        status.classList.add('is-ok');
+      }
+    });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
