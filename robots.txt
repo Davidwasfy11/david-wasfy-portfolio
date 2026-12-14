@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://davidwasfy11.github.io/david-wasfy-portfolio/sitemap.xml
