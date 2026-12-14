@@ -28,12 +28,12 @@
 <meta name="twitter:image" content="https://davidwasfy11.github.io/david-wasfy-portfolio/assets/img/og.jpg">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-sans-var.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<!-- Cache busting: one number, v=3. GitHub Pages lets browsers keep every file for
+<link rel="preload" href="assets/fonts/instrument-sans-var.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<!-- Cache busting: one number, v=4. GitHub Pages lets browsers keep every file for
      10 minutes, so after you change the stylesheet, the script, the photo or a font,
-     replace v=3 with v=4 everywhere it appears in this file and in assets/css/style.css.
+     replace v=4 with v=5 everywhere it appears in this file and in assets/css/style.css.
      Find and replace does the whole job. Nothing else needs to change. -->
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -119,8 +119,8 @@
       <figure class="portrait reveal" style="--d:1">
         <!-- Photo slot: replace both files in assets/img/ and keep the names. -->
         <picture>
-          <source srcset="assets/img/portrait-880.webp?v=3" type="image/webp">
-          <img src="assets/img/portrait-880.jpg?v=3" alt="David Wasfy, IT Specialist, smiling in a dark suit jacket" width="880" height="1100" fetchpriority="high" decoding="async">
+          <source srcset="assets/img/portrait-880.webp?v=4" type="image/webp">
+          <img src="assets/img/portrait-880.jpg?v=4" alt="David Wasfy, IT Specialist, smiling in a dark suit jacket" width="880" height="1100" fetchpriority="high" decoding="async">
         </picture>
         <figcaption>David Wasfy <span aria-hidden="true">·</span> Cairo</figcaption>
       </figure>
@@ -296,7 +296,46 @@
           <span class="line"><span>Specialist in Cairo?</span></span>
         </h2>
 
-        <a class="contact-mail reveal" href="mailto:davidwasfy03@gmail.com" style="--d:1">davidwasfy03@gmail.com</a>
+        <div class="contact-grid">
+          <!-- The form hands the message to WhatsApp. Without JavaScript it is hidden
+               and the email, phone and WhatsApp links beside it still work. -->
+          <form class="contact-form reveal" id="contactForm" data-wa="201280033574" novalidate>
+            <p class="form-kicker">Send a message</p>
+
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error">
+              <p class="field-error" id="cf-name-error" role="alert" hidden>Please add your name.</p>
+            </div>
+
+            <div class="field">
+              <label for="cf-email">Email <span class="field-optional">optional</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="cf-email-hint cf-email-error">
+              <p class="field-hint" id="cf-email-hint">Only if you would rather he replies by email.</p>
+              <p class="field-error" id="cf-email-error" role="alert" hidden>That address does not look right.</p>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="4" required aria-describedby="cf-message-error"></textarea>
+              <p class="field-error" id="cf-message-error" role="alert" hidden>Please write a message.</p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-send" type="submit">Send on WhatsApp</button>
+              <p class="form-note">Opens WhatsApp with your message ready to send. Nothing is stored on this page.</p>
+            </div>
+
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="contact-direct reveal" style="--d:1">
+            <p class="form-kicker">Or write directly</p>
+            <a class="contact-mail" href="mailto:davidwasfy03@gmail.com">davidwasfy03@gmail.com</a>
+            <p class="contact-fallback">The quick form needs JavaScript. Email and WhatsApp work either way.</p>
+            <a class="contact-wa" href="https://wa.me/201280033574" target="_blank" rel="noopener noreferrer">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
 
         <dl class="contact-meta reveal" style="--d:2">
           <div><dt>Phone</dt><dd><a href="tel:+201280033574">+20 128 003 3574</a></dd></div>
@@ -319,6 +358,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -21,10 +21,10 @@ robots.txt, sitemap.xml
   keeping both names. A 4:5 crop at 880 x 1100 is what the layout expects. To remove the
   photo entirely, delete the `<picture>` block in the hero.
 - **Social share card**: `assets/img/og.jpg`, 1200 x 630.
-- **After any edit, raise the version number.** One number, currently `3`, appears after
+- **After any edit, raise the version number.** One number, currently `4`, appears after
   `?v=` in five places in `index.html` (the font preload, the stylesheet link, both photo
   references in the hero, and the script at the bottom) and in the two font URLs at the
-  top of `assets/css/style.css`. Change it from `3` to `4` everywhere with find and
+  top of `assets/css/style.css`. Change it from `4` to `5` everywhere with find and
   replace. GitHub Pages tells browsers to keep every file for 10 minutes, so without a
   new number you can make an edit, reload, and still see the old version.
 
